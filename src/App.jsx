@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect } from 'react'
+import { useState, useCallback, useEffect, useRef } from 'react'
 import './App.css'
 
 function App() {
@@ -6,6 +6,19 @@ function App() {
   const [numberall, setnumAll] = useState(false)
   const [charall, setChar] = useState(false)
   const [password, setPassword] = useState("")
+  const [color, setColor] = useState("bg-blue-500");
+
+  // useRef hook
+
+  const passwordRef = useRef(null);
+  const copypasswordToclipboard = useCallback(() => {
+    passwordRef.current?.select();
+    // passwordRef.current?.setSelectionRange(0, 2);
+    window.navigator.clipboard.writeText(password)
+    setColor("bg-red-500")
+  }, [password])
+
+  // Generates password
   const passwordGenerator = useCallback(() => {
     let pass = ""
     let str = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz"
@@ -32,9 +45,12 @@ function App() {
             className="outline-none w-full py-1 px-3 animate-bounce text-lg"
             placeholder='Password'
             readOnly
+            ref={passwordRef}
           ></input>
           <button
-            className="outline-none bg-blue-500 text-white px-3 py-0.5 shrink-0 rounded-2xl"
+            onClick={copypasswordToclipboard}
+
+            className={`${color} text-white px-3 py-0.5 shrink-0 rounded-2xl transition-colors duration-3000 `}
           >
             Copy
           </button>
@@ -80,7 +96,7 @@ function App() {
 
         </div>
 
-      </div>
+      </div >
     </>
   )
 }
